@@ -8,7 +8,7 @@ Without it: Those indexers return nothing.
 
 lemonfiber installs Byparr with the adapter this repository holds, which speaks
 lemonfiber's `indexer.proxy@1` contract in front of Byparr: a Rust crate built
-on the core's adapter kit, into the image `ghcr.io/lemonfiber/byparr-adapter`,
+on the core's adapter kit, into the image `ghcr.io/lemonfiber-plugins/byparr`,
 published from every commit on `main` and from each tag the release train cuts.
 lemonfiber asks Byparr through this adapter alone, and the adapter asks Byparr
 through the FlareSolverr-compatible API Byparr serves. The indexer fetches through
