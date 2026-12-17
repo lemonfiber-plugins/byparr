@@ -5,6 +5,6 @@
   "response": {
     "status": 400,
     "headers": {"content-type": "application/problem+json"},
-    "json": {"detail": "the host could not be resolved", "type": "disallowed"}
+    "json": {"detail": "the host could not be resolved: failed to lookup address information: Try again", "type": "disallowed"}
   }
 }
