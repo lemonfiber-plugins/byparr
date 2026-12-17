@@ -35,8 +35,9 @@ async fn serve(settings: &Settings) -> Result<(), String> {
     let solver = Byparr::new(
         Arc::new(web),
         settings.upstream.clone(),
-        Arc::new(byparr_adapter::resolving::Again(
+        Arc::new(byparr_adapter::resolving::Again::new(
             lemonfiber_outward::resolve::Lookup,
+            Box::new(|said| eprintln!("byparr-adapter: {said}")),
         )),
     );
     let listener = tokio::net::TcpListener::bind(&settings.listen)

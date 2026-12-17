@@ -56,8 +56,9 @@ answers without fetching anything, to tell whether it answers.
   no user or password, names its host by a name rather than a number, and every
   address that name resolves to passes `lemonfiber_outward`. A name the resolver
   cannot answer is asked again, as often and as far apart as `src/resolving.rs`
-  holds, before it is refused as unresolved, with the resolver's own words and
-  the host taken out of them. Anything else is
+  holds, before it is refused as unresolved. Each ask it could not answer is
+  written to the adapter's log with how long it took and the resolver's own
+  words, the host taken out of them. Anything else is
   refused naming the reason, never the address, before Byparr is asked, and what
   is handed over is the address as the screen read it. The browser follows
   redirects and resolves names again, so the screen is a first refusal and never
