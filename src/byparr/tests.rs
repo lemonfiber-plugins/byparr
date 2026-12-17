@@ -189,14 +189,18 @@ async fn localhost_is_never_fetched_however_it_resolves() {
 #[tokio::test]
 async fn a_name_that_stands_for_nothing_is_never_fetched() {
     let fake = Fake::always(Answer::reply(200, solved()));
-    let unresolved = Byparr::new(fake.clone(), BASE, Resolving::failing("no such name"));
+    let unresolved = Byparr::new(
+        fake.clone(),
+        BASE,
+        Resolving::failing("indexer.example: Try again"),
+    );
     let nowhere = Byparr::new(fake.clone(), BASE, Resolving::standing_for(&[]));
 
     let failing = unresolved.solve("https://indexer.example/").await;
     let empty = nowhere.solve("https://indexer.example/").await;
 
     assert!(
-        disallowed_saying(&failing, "could not be resolved"),
+        disallowed_saying(&failing, "could not be resolved: the host: Try again"),
         "{failing:?}"
     );
     assert!(

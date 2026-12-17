@@ -112,27 +112,32 @@ impl Byparr {
     }
 
     /// `url` as the screen read it, where it passes as an address out on the internet, or
-    /// why it does not, naming the reason and never the address.
-    async fn outside(&self, url: &str) -> Result<String, &'static str> {
-        let read = Url::parse(url).map_err(|_| "the address cannot be read")?;
+    /// why it does not, naming the reason and never the address: a name the resolver could
+    /// not answer is said with the resolver's own words, the host left out of them.
+    async fn outside(&self, url: &str) -> Result<String, String> {
+        let read = Url::parse(url).map_err(|_| "the address cannot be read".to_owned())?;
         if !FETCHED_OVER.contains(&read.scheme()) {
-            return Err("only an http or https address is fetched");
+            return Err("only an http or https address is fetched".to_owned());
         }
         if !read.username().is_empty() || read.password().is_some() {
-            return Err("an address carrying a user or a password is not fetched");
+            return Err("an address carrying a user or a password is not fetched".to_owned());
         }
         let host = read.host_str().unwrap_or_default();
         let port = read.port_or_known_default().unwrap_or_default();
         if literal(host).is_some() {
-            return Err("an address naming its host by number is not fetched");
+            return Err("an address naming its host by number is not fetched".to_owned());
         }
         outward(self.resolver.as_ref(), host, port)
             .await
             .map_err(|why| match why {
-                Inward::Unresolved(_) => "the host could not be resolved",
-                Inward::Nameless | Inward::Nowhere => "the host stands for no address",
+                Inward::Unresolved(said) => format!(
+                    "the host could not be resolved: {}",
+                    said.replace(host, "the host")
+                ),
+                Inward::Nameless | Inward::Nowhere => "the host stands for no address".to_owned(),
                 Inward::Internal(_) => {
                     "the host stands for this machine or a network of its own, not the internet"
+                        .to_owned()
                 }
             })?;
         Ok(read.into())
@@ -159,7 +164,7 @@ impl Solving for Byparr {
     async fn solve(&self, url: &str) -> Result<Solved, Failure> {
         let url = self.outside(url).await.map_err(|why| Failure::Disallowed {
             service: SERVICE.to_owned(),
-            detail: why.to_owned(),
+            detail: why,
         })?;
         let body = serde_json::json!({
             "cmd": GET,
