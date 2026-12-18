@@ -32,14 +32,7 @@ async fn serve(settings: &Settings) -> Result<(), String> {
     }
     let web = Web::waiting(ANSWER_WITHIN)
         .map_err(|why| format!("no HTTP client could be made: {why}"))?;
-    let solver = Byparr::new(
-        Arc::new(web),
-        settings.upstream.clone(),
-        Arc::new(byparr_adapter::resolving::Again::new(
-            lemonfiber_outward::resolve::Lookup,
-            Box::new(|said| eprintln!("byparr-adapter: {said}")),
-        )),
-    );
+    let solver = Byparr::new(Arc::new(web), settings.upstream.clone());
     let listener = tokio::net::TcpListener::bind(&settings.listen)
         .await
         .map_err(|why| format!("{} could not be listened on: {why}", settings.listen))?;
