@@ -53,16 +53,14 @@ answers without fetching anything, to tell whether it answers.
   mints `loader-key` into it before Byparr first starts and hands it to nobody
   (`ARCH-R247`).
 - **The adapter screens every address first.** It is `http` or `https`, carries
-  no user or password, names its host by a name rather than a number, and every
-  address that name resolves to passes `lemonfiber_outward`. A name the resolver
-  cannot answer is asked again, as often and as far apart as `src/resolving.rs`
-  holds, before it is refused as unresolved. Each ask it could not answer is
-  written to the adapter's log with how long it took and the resolver's own
-  words, the host taken out of them. Anything else is
+  no user or password, names its host by a name rather than a number, and that
+  name is none `lemonfiber_outward::local` reads as one for this machine or a
+  network of its own. The adapter looks no name up: its posture is `confined`,
+  so it reaches Byparr alone. Anything else is
   refused naming the reason, never the address, before Byparr is asked, and what
   is handed over is the address as the screen read it. The browser follows
-  redirects and resolves names again, so the screen is a first refusal and never
-  the protection.
+  redirects and resolves every name itself, so the screen is a first refusal and
+  never the protection.
 - **No refusal carries the address.** Byparr's `408` and `502` carry a detail
   that can name it, so the adapter names each for what it is instead.
 - **The adapter answers inside the contract's deadline.** Byparr is given
