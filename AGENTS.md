@@ -74,12 +74,12 @@ answers without fetching anything, to tell whether it answers.
   `built_on` and `DIGEST` from `digest`, their one home), and committing the
   `proofs.json` the checks write. The image is lemonfiber-byparr's, whose publish
   opens that pull request.
-- **Byparr's service names no stand-in** (`ARCH-R950`). No recording has it open a
-  page, and its image asks nothing outside as it starts, so a run that reaches a
-  host is a finding. `BROWSER_TIMEZONE` and `BROWSER_LOCALE` keep it so, each with a
-  `recorded_with`, since a recording hands a service no other setting: without them
-  Byparr looks up the house's public address as it starts. So does
-  `STEALTHFOX_GEOIP_MMDB`: without it Byparr downloads a GeoIP database.
+- **The stand-in for `api.ipify.org` is for recordings alone** (`ARCH-R950`): a
+  recording hands Byparr no time zone or language, so it looks up the house's address
+  as it starts, and an install, which hands it both, never asks. Neither setting takes
+  `recorded_with`, which would hold Byparr back until the operator gave it. A
+  recording that reaches any other host is a finding. `STEALTHFOX_GEOIP_MMDB` stays:
+  without it Byparr downloads a GeoIP database as it starts.
 
 ## Checks
 

@@ -68,6 +68,7 @@ hands it to nobody, so the loader fetches nothing for anybody.
 | `Dockerfile` | The adapter's image |
 | `recordings/byparr/` | The responses its proofs are held to |
 | `conformance/indexer.proxy@1/` | The adapter's answer to every case of the contract |
+| `stand-ins/` | What answers Byparr's lookup of the house's address in a recording, which hands it no time zone or language as an install does |
 | `targets.toml` | The lemonfiber its checks run against |
 | `proofs.json` | What those checks said, committed |
 | `status.toml` | The requirements this repository holds its part of |

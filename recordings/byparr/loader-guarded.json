@@ -1,6 +1,6 @@
 {
   "recorded_from": "ghcr.io/lemonfiber/byparr@sha256:bd0a576dfe5a497a2d7eabe0b72680c195233d714bb2523f663ecf84dec89389",
-  "note": "Byparr's Open WebUI page loader, asked presenting nothing, of a Byparr started with the loader key lemonfiber minted into OWUI_API_KEY. The loader fetches any page it is handed, so a refusal before it reads the request is the pass. Taken with the stand-ins the manifest declares for BROWSER_LOCALE, BROWSER_TIMEZONE, never with an operator's value.",
+  "note": "Byparr's Open WebUI page loader, asked presenting nothing, of a Byparr started with the loader key lemonfiber minted into OWUI_API_KEY. The loader fetches any page it is handed, so a refusal before it reads the request is the pass.",
   "request": {"method": "POST", "path": "/load"},
   "response": {
     "status": 401,
