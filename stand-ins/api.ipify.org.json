@@ -1,0 +1,6 @@
+{
+  "port": 443,
+  "tls": true,
+  "headers": { "Content-Type": "text/plain" },
+  "answers": [{ "method": "GET", "path": "/", "status": 200, "text": "203.0.113.7" }]
+}

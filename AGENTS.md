@@ -69,9 +69,17 @@ answers without fetching anything, to tell whether it answers.
 - **The core's crates move with the train.** The `rev` in `Cargo.toml` is the
   core commit `targets.toml` names, the same for every `lemonfiber-*` crate.
 - **Moving Byparr's digest** means recording every response again against the
-  new image in the same change, moving its `tag` with it (`build.rs` reads
-  `RELEASE` and `DIGEST` from `plugin.toml`, their one home), and committing the
-  `proofs.json` the checks write.
+  new image in the same change, moving its `tag` with it, and its `built_on` where
+  the image is built on another Byparr release (`build.rs` reads `RELEASE` from
+  `built_on` and `DIGEST` from `digest`, their one home), and committing the
+  `proofs.json` the checks write. The image is lemonfiber-byparr's, whose publish
+  opens that pull request.
+- **The stand-in for `api.ipify.org` is for recordings alone** (`ARCH-R950`): a
+  recording hands Byparr no time zone or language, so it looks up the house's address
+  as it starts, and an install, which hands it both, never asks. Neither setting takes
+  `recorded_with`, which would hold Byparr back until the operator gave it. A
+  recording that reaches any other host is a finding. `STEALTHFOX_GEOIP_MMDB` stays:
+  without it Byparr downloads a GeoIP database as it starts.
 
 ## Checks
 
