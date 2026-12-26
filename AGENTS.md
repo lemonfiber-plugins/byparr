@@ -69,9 +69,17 @@ answers without fetching anything, to tell whether it answers.
 - **The core's crates move with the train.** The `rev` in `Cargo.toml` is the
   core commit `targets.toml` names, the same for every `lemonfiber-*` crate.
 - **Moving Byparr's digest** means recording every response again against the
-  new image in the same change, moving its `tag` with it (`build.rs` reads
-  `RELEASE` and `DIGEST` from `plugin.toml`, their one home), and committing the
-  `proofs.json` the checks write.
+  new image in the same change, moving its `tag` with it, and its `built_on` where
+  the image is built on another Byparr release (`build.rs` reads `RELEASE` from
+  `built_on` and `DIGEST` from `digest`, their one home), and committing the
+  `proofs.json` the checks write. The image is lemonfiber-byparr's, whose publish
+  opens that pull request.
+- **Byparr's service names no stand-in** (`ARCH-R950`). No recording has it open a
+  page, and its image asks nothing outside as it starts, so a run that reaches a
+  host is a finding. `BROWSER_TIMEZONE` and `BROWSER_LOCALE` keep it so, each with a
+  `recorded_with`, since a recording hands a service no other setting: without them
+  Byparr looks up the house's public address as it starts. So does
+  `STEALTHFOX_GEOIP_MMDB`: without it Byparr downloads a GeoIP database.
 
 ## Checks
 

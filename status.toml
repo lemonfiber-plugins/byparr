@@ -9,9 +9,10 @@
 # and running the substitute proof end to end are the core's.
 
 requirement = [
-  { id = "F14-R6", state = "partial", evidence = ["src/adapter.rs", "tests/conformance.rs::every_case_of_every_contract_spoken_is_recorded_and_read_as_the_core_reads_it"] },
+  { id = "F14-R6", state = "partial", evidence = ["src/adapter.rs", "tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with"] },
   { id = "F14-R13", state = "partial", evidence = ["src/adapter.rs", "src/adapter/tests.rs::it_says_it_speaks_indexer_proxy_for_the_byparr_its_recordings_were_taken_from"] },
   { id = "F14-R15", state = "partial", evidence = ["Cargo.toml", "Dockerfile", ".github/workflows/release.yml"] },
   { id = "F14-R27", state = "partial", evidence = ["Dockerfile", ".github/workflows/adapter.yml"] },
   { id = "F14-R31", state = "partial", evidence = ["plugin.toml", "src/byparr.rs", "conformance/indexer.proxy@1"] },
+  { id = "ARCH-R988", state = "partial", evidence = ["tests/conformance.rs::every_case_the_manifest_declares_passes_the_judge_the_core_reads_recordings_with", "tests/conformance.rs::the_adapter_says_it_speaks_each_contract_exactly_as_the_manifest_names_it"] },
 ]

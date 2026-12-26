@@ -12,8 +12,11 @@ on the core's adapter kit, into the image `ghcr.io/lemonfiber-plugins/byparr`,
 published from every commit on `main` and from each tag the release train cuts.
 lemonfiber asks Byparr through this adapter alone, and the adapter asks Byparr
 through the FlareSolverr-compatible API Byparr serves. The indexer fetches through
-Byparr itself, in that API, which Byparr's `native` names. Byparr's image is its own,
-`ghcr.io/thephaseless/byparr`, pinned by tag and digest.
+Byparr itself, in that API, which Byparr's `native` names. Byparr's image is `ghcr.io/lemonfiber/byparr`, which
+[lemonfiber-byparr](https://github.com/lemonfiber/lemonfiber-byparr) builds on
+Byparr's own, `ghcr.io/thephaseless/byparr`, with the count of its browser's
+launches off. It is pinned by tag and digest, and `built_on` names the Byparr
+release it is built on.
 
 ## The fence
 
@@ -41,10 +44,14 @@ hands it to nobody, so the loader fetches nothing for anybody.
 - **A timeout is `408` and an unreachable site `502`**, each with a detail that
   can carry the address. The adapter names each for what it is and never passes
   the detail on.
-- **Each time it starts it reaches outside the house**: it downloads a GeoIP
-  database from GitHub and asks a lookup service for the house's address, so
-  its browser's timezone and language match where the house appears to be.
-  Without the internet it starts in UTC and `en-US`.
+- **It looks nothing up as it starts.** lemonfiber hands it the house's own timezone and
+  language, so it asks nobody for the house's public address, and points it at no GeoIP
+  database, so it downloads none.
+- **While a page is open its browser asks outside the house by itself**: for Mozilla's
+  settings, codecs and push connection, Google's lists of dangerous sites and, on amd64, its
+  Widevine module, and whether the network is up. The image lemonfiber builds turns off the
+  count of the browser's launches, its reports to Mozilla and its lookups of where the house
+  is, and [names each host left](https://github.com/lemonfiber/lemonfiber-byparr#what-it-still-asks-for).
 
 ## Settings
 
@@ -78,5 +85,6 @@ its dependency policy. `just ci` runs the gates that need nothing but this tree.
 ## Licence
 
 The data in this repository is under the licence in `LICENSE`.
-Byparr itself is under GPL-3.0 and is not distributed here: this repository
-names an image, it does not contain one.
+Byparr is under GPL-3.0, and so is the image lemonfiber-byparr builds from it.
+Neither is distributed here: this repository names an image, it does not contain
+one.
