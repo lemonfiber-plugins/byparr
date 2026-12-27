@@ -74,12 +74,12 @@ answers without fetching anything, to tell whether it answers.
   `built_on` and `DIGEST` from `digest`, their one home), and committing the
   `proofs.json` the checks write. The image is lemonfiber-byparr's, whose publish
   opens that pull request.
-- **The stand-in for `api.ipify.org` is for recordings alone** (`ARCH-R950`): a
-  recording hands Byparr no time zone or language, so it looks up the house's address
-  as it starts, and an install, which hands it both, never asks. Neither setting takes
-  `recorded_with`, which would hold Byparr back until the operator gave it. A
-  recording that reaches any other host is a finding. `STEALTHFOX_GEOIP_MMDB` stays:
-  without it Byparr downloads a GeoIP database as it starts.
+- **Byparr asks nobody for the house's address** (`ARCH-R336`): `BROWSER_TIMEZONE` and
+  `BROWSER_LOCALE` hold their defaults in a recording as in an install, and Byparr looks
+  the address up only where one of them is missing. Neither takes `recorded_with`, which
+  would hold Byparr back until the operator gave it. A recording that asks any host
+  outside is a finding. `STEALTHFOX_GEOIP_MMDB` stays: without it Byparr downloads a
+  GeoIP database as it starts.
 
 ## Checks
 
